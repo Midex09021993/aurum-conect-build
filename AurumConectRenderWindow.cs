@@ -38,13 +38,13 @@ namespace AurumConect
             {
                 return Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "AurumLab", "AurumConect", "Logs", "AurumConect-1.0.12.log");
+                    "AurumLab", "AurumConect", "Logs", "AurumConect-1.0.14.log");
             }
         }
 
         private AurumConectRenderWindow(string url)
         {
-            WriteLog("1.0.12 constructor iniciado; reconexión de superficie WebView2 tras maximizar/restaurar.");
+            WriteLog("1.0.14 constructor iniciado; reconexión de superficie WebView2 tras maximizar/restaurar.");
             _initialUrl = String.IsNullOrWhiteSpace(url) ? DefaultRenderUrl : NormalizeUrl(url);
             Text = "AURUM RENDER · AURUM CONECT";
             Width = 1280;
@@ -501,7 +501,7 @@ namespace AurumConect
                         _loadingPanel.Visible = false;
                         _controller.IsVisible = true;
                         WriteLog("Navegación completada: " + args.WebErrorStatus);
-                        RhinoApp.WriteLine("AURUM CONECT 1.0.12: AURUM RENDER cargó en el controlador WebView2 nativo.");
+                        RhinoApp.WriteLine("AURUM CONECT 1.0.14: AURUM RENDER cargó en el controlador WebView2 nativo.");
                     }
                     else
                     {
@@ -546,7 +546,7 @@ namespace AurumConect
                 _browserReady = false;
                 WriteLog("ERROR INIT NATIVE: " + exception);
                 SetStatus("No se pudo preparar el visor integrado: " + exception.Message, true);
-                RhinoApp.WriteLine("AURUM CONECT 1.0.12: error WebView2. Registro: {0}", LogPath);
+                RhinoApp.WriteLine("AURUM CONECT 1.0.14: error WebView2. Registro: {0}", LogPath);
                 RhinoApp.WriteLine(exception.ToString());
             }
         }
