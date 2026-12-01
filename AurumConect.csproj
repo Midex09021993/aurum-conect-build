@@ -4,7 +4,7 @@
     <TargetExt>.rhp</TargetExt>
     <AssemblyName>AurumConect</AssemblyName>
     <RootNamespace>AurumConect</RootNamespace>
-    <Version>1.0.13</Version>
+    <Version>1.0.14</Version>
     <Company>Taller del Joyero</Company>
     <Product>AURUM CONECT</Product>
     <Description>Transferencia directa de documentos Rhino 7 a AURUM Render.</Description>
