@@ -47,13 +47,13 @@ GitHub Actions compila .NET Framework 4.8 x64, valida la cabecera PE y los recur
 
 ## Seguridad
 
-No se almacenan credenciales ni secretos en este repositorio. El canal local de transferencia escucha únicamente en loopback, usa un token aleatorio de un solo uso y expira a los tres minutos. El archivo temporal tiene un límite de 500 MiB.
+No se almacenan credenciales ni secretos en este repositorio. El canal local de transferencia escucha únicamente en loopback, usa un token aleatorio de un solo uso y expira a los tres minutos. El archivo temporal tiene un límite de 1 GiB.
 
 Este repositorio es público para aprovechar ejecutores estándar de GitHub Actions. No contiene el código de AURUM RENDER ni secretos del repositorio privado.
 
 ## Historial relevante
 
-### 1.0.14 — flujo simplificado de envío y límite aumentado
+### 1.0.14 — flujo simplificado y transferencia de archivos grandes
 
 Corrige la pérdida de imagen que puede ocurrir al maximizar o restaurar la ventana de AURUM CONECT. La recuperación actúa en la ventana anfitriona: no navega de nuevo, no reinicia Chromium, no recrea el contexto WebGL y no modifica la escena ni el motor óptico.
 
