@@ -84,8 +84,8 @@ jobs:
         with:
           name: AurumConect-Rhino7-1.0.13-RHP-RUI
           path: |
-            artifacts/AurumConect-Rhino7-1.0.12.rhp
-            artifacts/AurumConect-Rhino7-1.0.12.zip
+            artifacts/AurumConect-Rhino7-1.0.13.rhp
+            artifacts/AurumConect-Rhino7-1.0.13.zip
           if-no-files-found: error
           retention-days: 30
 
