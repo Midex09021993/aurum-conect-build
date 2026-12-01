@@ -8,7 +8,7 @@ namespace AurumConect
     public sealed class AurumConectActualizarCommand : Rhino.Commands.Command
     {
         private static AurumConectLocalServer _activeTransfer;
-        public override string EnglishName { get { return "AurumConectActualizar"; } }
+        public override string EnglishName { get { return "AURUM"; } }
 
         protected override Rhino.Commands.Result RunCommand(RhinoDoc doc, Rhino.Commands.RunMode mode)
         {
@@ -83,19 +83,6 @@ namespace AurumConect
             }
 
             RhinoApp.WriteLine("AURUM CONECT: documento Rhino completo preparado para AURUM RENDER ({0}).", Path.GetFileName(outputPath));
-            return Rhino.Commands.Result.Success;
-        }
-    }
-    
-    // Short command for opening the integrated viewer without transferring a
-    // new CAD document. Use AurumConectActualizar when a fresh transfer is needed.
-    public sealed class AurumRenderCommand : Rhino.Commands.Command
-    {
-        public override string EnglishName { get { return "AurumRender"; } }
-
-        protected override Rhino.Commands.Result RunCommand(RhinoDoc doc, Rhino.Commands.RunMode mode)
-        {
-            AurumConectRenderWindow.Open("https://tallerdeljoyero.com/aurum-render");
             return Rhino.Commands.Result.Success;
         }
     }
