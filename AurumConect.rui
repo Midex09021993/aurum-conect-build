@@ -20,7 +20,7 @@
   </tool_bars>
   <macros>
     <macro_item guid="84b97e88-d08f-46aa-9213-1c1cba2a15ab" bitmap_id="696bbe73-6e93-42c6-8d73-1a69f9ff8868">
-      <text><locale_1033>ENVIAR ARCHIVO</locale_1033></text><tooltip><locale_1033>Enviar el archivo Rhino completo a AURUM RENDER</locale_1033></tooltip><help_text><locale_1033>Enviar el archivo Rhino completo a AURUM RENDER</locale_1033></help_text><button_text><locale_1033>Enviar archivo</locale_1033></button_text><menu_text><locale_1033>ENVIAR ARCHIVO</locale_1033></menu_text><script>! _AURUM</script>
+      <text><locale_1033>ENVIAR ARCHIVO</locale_1033></text><tooltip><locale_1033>Enviar el archivo Rhino completo a AURUM RENDER</locale_1033></tooltip><help_text><locale_1033>Enviar el archivo Rhino completo a AURUM RENDER</locale_1033></help_text><button_text><locale_1033>Enviar archivo</locale_1033></button_text><menu_text><locale_1033>ENVIAR ARCHIVO</locale_1033></menu_text><script>! _AurumConect</script>
     </macro_item>
     </macros>
   <bitmaps>
