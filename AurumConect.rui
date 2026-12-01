@@ -15,22 +15,14 @@
   <tool_bars>
     <tool_bar guid="c7fa4d27-c359-480a-a83a-d4de99b4eef6">
       <text><locale_1033>AURUM CONECT</locale_1033></text>
-      <tool_bar_item guid="c5ba77ff-78d1-49ec-be8c-a730be04c7e4"><text><locale_1033>AURUM RENDER</locale_1033></text><left_macro_id>d3ad5369-488d-4e92-97c4-8554113f618a</left_macro_id></tool_bar_item>
-      <tool_bar_item guid="131f8491-bc9d-4ba5-a3de-127dd437df87"><text><locale_1033>ENVIAR DISEÑO</locale_1033></text><left_macro_id>84b97e88-d08f-46aa-9213-1c1cba2a15ab</left_macro_id></tool_bar_item>
-      <tool_bar_item guid="6d4ad3d6-dff5-44bc-b444-0f4e6892f9c6"><text><locale_1033>PANEL AURUM</locale_1033></text><left_macro_id>9a6c0ea0-25a9-4681-8597-946d9aa1cb15</left_macro_id></tool_bar_item>
-    </tool_bar>
+      <tool_bar_item guid="131f8491-bc9d-4ba5-a3de-127dd437df87"><text><locale_1033>ENVIAR ARCHIVO</locale_1033></text><left_macro_id>84b97e88-d08f-46aa-9213-1c1cba2a15ab</left_macro_id></tool_bar_item>
+      </tool_bar>
   </tool_bars>
   <macros>
-    <macro_item guid="d3ad5369-488d-4e92-97c4-8554113f618a" bitmap_id="7aa9948f-6bac-4995-8e0d-c3cb5cf5f959">
-      <text><locale_1033>AURUM RENDER</locale_1033></text><tooltip><locale_1033>Abrir el visor integrado de AURUM RENDER</locale_1033></tooltip><help_text><locale_1033>Abrir el visor integrado de AURUM RENDER</locale_1033></help_text><button_text><locale_1033>Abrir AURUM RENDER</locale_1033></button_text><menu_text><locale_1033>AURUM RENDER</locale_1033></menu_text><script>! _AurumRender</script>
-    </macro_item>
     <macro_item guid="84b97e88-d08f-46aa-9213-1c1cba2a15ab" bitmap_id="696bbe73-6e93-42c6-8d73-1a69f9ff8868">
-      <text><locale_1033>ENVIAR DISEÑO</locale_1033></text><tooltip><locale_1033>Transferir el documento Rhino completo y abrir AURUM RENDER</locale_1033></tooltip><help_text><locale_1033>Transferir el documento Rhino completo y abrir AURUM RENDER</locale_1033></help_text><button_text><locale_1033>Enviar diseño</locale_1033></button_text><menu_text><locale_1033>ENVIAR DISEÑO</locale_1033></menu_text><script>! _AurumConectActualizar</script>
+      <text><locale_1033>ENVIAR ARCHIVO</locale_1033></text><tooltip><locale_1033>Enviar el archivo Rhino completo a AURUM RENDER</locale_1033></tooltip><help_text><locale_1033>Enviar el archivo Rhino completo a AURUM RENDER</locale_1033></help_text><button_text><locale_1033>Enviar archivo</locale_1033></button_text><menu_text><locale_1033>ENVIAR ARCHIVO</locale_1033></menu_text><script>! _AURUM</script>
     </macro_item>
-    <macro_item guid="9a6c0ea0-25a9-4681-8597-946d9aa1cb15" bitmap_id="bec8bdfe-29d6-407c-ae2f-af9ccdffce1f">
-      <text><locale_1033>PANEL AURUM</locale_1033></text><tooltip><locale_1033>Abrir el panel de herramientas AURUM CONECT</locale_1033></tooltip><help_text><locale_1033>Abrir el panel de herramientas AURUM CONECT</locale_1033></help_text><button_text><locale_1033>Panel AURUM</locale_1033></button_text><menu_text><locale_1033>PANEL AURUM</locale_1033></menu_text><script>! _AurumConect</script>
-    </macro_item>
-  </macros>
+    </macros>
   <bitmaps>
     <small_bitmap item_width="16" item_height="16">
       <bitmap_item guid="7aa9948f-6bac-4995-8e0d-c3cb5cf5f959" index="0" /><bitmap_item guid="696bbe73-6e93-42c6-8d73-1a69f9ff8868" index="1" /><bitmap_item guid="bec8bdfe-29d6-407c-ae2f-af9ccdffce1f" index="2" />
