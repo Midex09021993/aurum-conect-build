@@ -31,7 +31,7 @@ namespace AurumConect
             layout.AddRow(CreateLabel("Transfiere el documento Rhino completo, sin modificar el archivo original.", 10, false, TextMain));
 
             var transferButton = CreateButton("↗  ENVIAR ARCHIVO", Gold, Surface, 48);
-            transferButton.Click += (_, __) => RhinoApp.RunScript("_AURUM", false);
+            transferButton.Click += (_, __) => AurumConectTransfer.SendActiveDocument();
             layout.AddRow(transferButton);
 
             _status = CreateLabel("●  LISTO  ·  Esperando envío", 9, true, TextMuted);
