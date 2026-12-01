@@ -12,7 +12,7 @@ namespace AurumConect
     internal sealed class AurumConectLocalServer : IDisposable
     {
         private static readonly string[] AllowedOrigins = { "https://tallerdeljoyero.com", "https://www.tallerdeljoyero.com" };
-        private const long MaxFileBytes = 100L * 1024L * 1024L;
+        private const long MaxFileBytes = 500L * 1024L * 1024L;
         private const int TransferBufferBytes = 64 * 1024;
         private readonly TcpListener _listener;
         private readonly string _filePath;
@@ -28,7 +28,7 @@ namespace AurumConect
             if (!info.Exists || !String.Equals(info.Extension, ".3dm", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Solo se puede transferir un archivo .3dm existente.");
             if (info.Length <= 0 || info.Length > MaxFileBytes)
-                throw new InvalidOperationException("El archivo supera el límite seguro de 100 MB o está vacío.");
+                throw new InvalidOperationException("El archivo supera el límite seguro de 500 MiB o está vacío.");
 
             byte[] random = new byte[32];
             using (var rng = RandomNumberGenerator.Create()) rng.GetBytes(random);
@@ -179,7 +179,7 @@ namespace AurumConect
             bool responseStarted = false;
             try
             {
-                // Transfiere por bloques para evitar cargar hasta 100 MB en memoria.
+                // Transfiere por bloques para evitar cargar hasta 500 MiB en memoria.
                 // El archivo y el token solo se consumen cuando el envío completo termina.
                 using (var file = new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.Read, TransferBufferBytes, FileOptions.SequentialScan))
                 {
