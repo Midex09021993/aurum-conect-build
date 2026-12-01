@@ -82,19 +82,19 @@ jobs:
       - name: Upload RHP and native toolbar package
         uses: actions/upload-artifact@v4
         with:
-          name: AurumConect-Rhino7-1.0.13-RHP-RUI
+          name: AurumConect-Rhino7-1.0.14-RHP-RUI
           path: |
-            artifacts/AurumConect-Rhino7-1.0.13.rhp
-            artifacts/AurumConect-Rhino7-1.0.13.zip
+            artifacts/AurumConect-Rhino7-1.0.14.rhp
+            artifacts/AurumConect-Rhino7-1.0.14.zip
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish RHP and native toolbar release
-        if: (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish validated AURUM CONECT 1.0.13 release from main')
+        if: (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish validated AURUM CONECT 1.0.14 release from main')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.14
-          name: AURUM CONECT Rhino 7 · v1.0.13
+          name: AURUM CONECT Rhino 7 · v1.0.14
           body: |
             Complemento para Rhino 7 x64 y MatrixGold 3.1.
 
@@ -102,7 +102,7 @@ jobs:
 
             Requisito externo: Microsoft Edge WebView2 Evergreen Runtime x64. La compilación automatizada valida el RHP, XML del RUI, referencias de macros y atlas PNG. La carga visual y el comportamiento deben probarse en Rhino 7 + MatrixGold 3.1 antes de producción.
           files: |
-            artifacts/AurumConect-Rhino7-1.0.12.rhp
-            artifacts/AurumConect-Rhino7-1.0.12.zip
+            artifacts/AurumConect-Rhino7-1.0.14.rhp
+            artifacts/AurumConect-Rhino7-1.0.14.zip
           overwrite_files: true
           make_latest: true
