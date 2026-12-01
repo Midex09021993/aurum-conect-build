@@ -62,7 +62,7 @@ jobs:
           $macros = @($ruiXml.RhinoUI.macros.macro_item)
           if ($buttons.Count -ne 1 -or $macros.Count -ne 1) { throw "La barra AURUM CONECT debe contener exactamente un botón y una macro." }
           $scripts = @($macros | ForEach-Object { $_.script })
-          foreach ($command in @("_AURUM")) {
+          foreach ($command in @("_AurumConect")) {
             if (-not ($scripts -match [regex]::Escape($command))) { throw "No existe una macro para el comando Rhino $command." }
           }
           foreach ($size in @("small_bitmap", "normal_bitmap", "large_bitmap")) {
@@ -75,9 +75,9 @@ jobs:
           New-Item -ItemType Directory -Force -Path artifacts/package | Out-Null
           Copy-Item $plugin "artifacts/package/AurumConect.rhp" -Force
           Copy-Item $rui "artifacts/package/AurumConect.rui" -Force
-          Copy-Item $plugin "artifacts/AurumConect-Rhino7-1.0.13.rhp" -Force
-          Compress-Archive -Path "artifacts/package/AurumConect.rhp","artifacts/package/AurumConect.rui" -DestinationPath "artifacts/AurumConect-Rhino7-1.0.13.zip" -Force
-          Write-Host "RHP x64 validado y paquete RHP+RUI creado. Botón único: ENVIAR ARCHIVO (_AURUM)."
+          Copy-Item $plugin "artifacts/AurumConect-Rhino7-1.0.14.rhp" -Force
+          Compress-Archive -Path "artifacts/package/AurumConect.rhp","artifacts/package/AurumConect.rui" -DestinationPath "artifacts/AurumConect-Rhino7-1.0.14.zip" -Force
+          Write-Host "RHP x64 validado y paquete RHP+RUI creado. Comando único: AURUM CONECT; el envío se inicia desde el panel."
 
       - name: Upload RHP and native toolbar package
         uses: actions/upload-artifact@v4
@@ -93,12 +93,12 @@ jobs:
         if: (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish validated AURUM CONECT 1.0.13 release from main')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.13
+          tag_name: v1.0.14
           name: AURUM CONECT Rhino 7 · v1.0.13
           body: |
             Complemento para Rhino 7 x64 y MatrixGold 3.1.
 
-            Incluye el complemento AurumConect.rhp y la barra nativa AurumConect.rui, con un botón ENVIAR ARCHIVO que ejecuta _AURUM. Extrae ambos archivos juntos; Rhino 7 detecta el RUI cuando comparte nombre base y carpeta con el RHP.
+            Incluye el complemento AurumConect.rhp y la barra nativa AurumConect.rui, con un botón ENVIAR ARCHIVO que ejecuta _AurumConect. Extrae ambos archivos juntos; Rhino 7 detecta el RUI cuando comparte nombre base y carpeta con el RHP.
 
             Requisito externo: Microsoft Edge WebView2 Evergreen Runtime x64. La compilación automatizada valida el RHP, XML del RUI, referencias de macros y atlas PNG. La carga visual y el comportamiento deben probarse en Rhino 7 + MatrixGold 3.1 antes de producción.
           files: |
