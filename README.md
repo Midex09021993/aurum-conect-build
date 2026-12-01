@@ -2,12 +2,12 @@
 
 Este repositorio contiene el complemento de AURUM CONECT para Rhino 7 x64 y su colección nativa de barras de herramientas. La plataforma AURUM LAB y el motor óptico de AURUM RENDER permanecen fuera de este repositorio.
 
-## Distribución 1.0.12
+## Distribución 1.0.13
 
 El paquete ZIP contiene dos archivos que deben permanecer juntos:
 
 - `AurumConect.rhp`: complemento Rhino 7 x64 (.NET Framework 4.8). WebView2.Core y WebView2Loader x64 se integran como recursos del propio ensamblado.
-- `AurumConect.rui`: barra nativa Rhino con tres botones e iconos: **AURUM RENDER**, **ENVIAR DISEÑO** y **PANEL AURUM**.
+- `AurumConect.rui`: barra nativa Rhino con un único botón: **ENVIAR ARCHIVO**.
 
 El archivo RHP también se publica por separado para quien solo necesite cargar el complemento. Para instalar los botones con sus iconos, descarga el ZIP y conserva el RHP y el RUI juntos.
 
@@ -27,21 +27,19 @@ WebView2 Runtime es un componente de sistema de Microsoft y no se incrusta dentr
 2. No separes ni renombres `AurumConect.rhp` y `AurumConect.rui`.
 3. En Rhino 7, abre `_PlugInManager` e instala/carga `AurumConect.rhp` desde esa carpeta.
 4. Reinicia Rhino si lo solicita. Si la barra no aparece automáticamente, ejecuta `_Toolbar`, busca `AurumConect.rui` y ábrelo.
-5. Comprueba que aparecen los tres botones de la barra AURUM CONECT.
+5. Comprueba que aparece el único botón **ENVIAR ARCHIVO**.
 
 También puedes cargar solo el RHP desde el administrador de complementos, pero para recibir la barra nativa debes conservar el RUI en la misma carpeta que el RHP.
 
 ## Comandos Rhino — cómo llamar las instrucciones
 
-Escribe cualquiera de estos comandos en la línea de comandos de Rhino y pulsa Enter. También puedes usar los tres botones de la barra nativa:
+Escribe cualquiera de estos comandos en la línea de comandos de Rhino y pulsa Enter. También puedes usar los un botón de la barra nativa:
 
 | Botón | Comando exacto | Acción |
 |---|---|---|
-| PANEL AURUM | `AurumConect` | Abre el panel acoplable AURUM CONECT con sus acciones e instrucciones. |
-| AURUM RENDER | `AurumRender` | Abre el visor integrado sin enviar un documento nuevo. |
-| ENVIAR DISEÑO | `AurumConectActualizar` | Crea una copia temporal completa del documento Rhino activo y la transfiere a AURUM RENDER. |
+| ENVIAR ARCHIVO | `AURUM` | Crea una copia temporal completa del documento Rhino activo y la transfiere a AURUM RENDER. |
 
-**Flujo recomendado:** ejecuta `AurumConect` para abrir el panel y consultar las acciones; usa `AurumConectActualizar` para enviar el diseño actual; ejecuta `AurumRender` cuando solo quieras abrir el visor. Para enviar cambios posteriores, vuelve a ejecutar `AurumConectActualizar`.
+**Flujo único:** escribe `AURUM` en Rhino o pulsa **ENVIAR ARCHIVO** en la barra. AURUM CONECT prepara y transfiere una copia del documento activo a AURUM RENDER.
 
 ## Compilación y validación
 
@@ -49,14 +47,14 @@ GitHub Actions compila .NET Framework 4.8 x64, valida la cabecera PE y los recur
 
 ## Seguridad
 
-No se almacenan credenciales ni secretos en este repositorio. El canal local de transferencia escucha únicamente en loopback, usa un token aleatorio de un solo uso y expira a los tres minutos. El archivo temporal tiene un límite de 100 MB.
+No se almacenan credenciales ni secretos en este repositorio. El canal local de transferencia escucha únicamente en loopback, usa un token aleatorio de un solo uso y expira a los tres minutos. El archivo temporal tiene un límite de 500 MiB.
 
 Este repositorio es público para aprovechar ejecutores estándar de GitHub Actions. No contiene el código de AURUM RENDER ni secretos del repositorio privado.
 
 ## Historial relevante
 
-### 1.0.12 — recuperación de superficie WebView2 y barra nativa
+### 1.0.13 — flujo simplificado de envío y límite aumentado
 
 Corrige la pérdida de imagen que puede ocurrir al maximizar o restaurar la ventana de AURUM CONECT. La recuperación actúa en la ventana anfitriona: no navega de nuevo, no reinicia Chromium, no recrea el contexto WebGL y no modifica la escena ni el motor óptico.
 
-Incluye una barra Rhino 7 con iconografía propia y accesos directos al visor, transferencia del diseño y panel de conexión. Los metadatos del ensamblado, los mensajes de diagnóstico y la carpeta de runtime WebView2 usan ahora la versión 1.0.12.
+Reduce la barra Rhino 7 a un único acceso directo de envío. El comando `AURUM` realiza la transferencia directa del documento activo y abre AURUM RENDER. Los metadatos del ensamblado, los mensajes de diagnóstico y la carpeta de runtime WebView2 usan ahora la versión 1.0.12.
